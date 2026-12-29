@@ -32,7 +32,7 @@ cat > "${BUNDLE_DIR}/Contents/Info.plist" << 'PLIST'
 </plist>
 PLIST
 
-swiftc -O -framework IOBluetooth -framework AppKit -framework SwiftUI Sources/BudsController.swift Sources/main.swift -o "${BUNDLE_DIR}/Contents/MacOS/BudsBar"
+swiftc -O -framework IOBluetooth -framework Carbon -framework AppKit -framework SwiftUI Sources/BudsController.swift Sources/PushToHear.swift Sources/main.swift -o "${BUNDLE_DIR}/Contents/MacOS/BudsBar"
 codesign --force --deep --sign - "${BUNDLE_DIR}" >/dev/null 2>&1 || true
 
 echo "Built: ${BUNDLE_DIR}"

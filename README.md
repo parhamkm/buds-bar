@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/demo.gif" alt="Buds Bar Demo" width="100%" />
+<img src="assets/demo-v2.gif" alt="Buds Bar Widget & Push to Hear Demo" width="100%" />
 
 # Buds Bar
 
@@ -17,6 +17,16 @@
 </div>
 
 ---
+
+## Push to Hear (Talking Mode)
+
+Have a quick conversation without taking your earbuds out or fumbling with the volume slider:
+
+| Gesture | Action |
+| :--- | :--- |
+| **Hold `Right ⌥`** *(>120ms)* | Switches Buds to **Ambient** + ducks Mac volume to **18%** (or **Mutes**) with a floating HUD pill. Release to restore ANC & volume. |
+| **Triple-tap `Right ⌥`** | **Locks** Talking Mode ON hands-free (ducked to 18%). |
+| **Single-tap `⌥`** *(while locked)* | Unlocks and restores your exact previous noise control mode & volume. |
 
 ## Features
 

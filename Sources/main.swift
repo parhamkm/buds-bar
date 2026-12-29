@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PopoverView: View {
     @ObservedObject var buds: BudsController
+    @ObservedObject var pth: PushToHearController
     var onQuit: () -> Void
 
     var body: some View {
@@ -111,6 +112,50 @@ struct PopoverView: View {
             .background(Color.primary.opacity(0.04))
             .clipShape(RoundedRectangle(cornerRadius: 10))
 
+            // Push to Hear card
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(pth.isActive ? Color.green : (pth.enabled ? Color.accentColor : Color.secondary.opacity(0.4)))
+                        .frame(width: 6, height: 6)
+                    Text("Push to Hear")
+                        .font(.system(size: 11, weight: .semibold))
+                    Spacer()
+                    Toggle("", isOn: $pth.enabled)
+                        .toggleStyle(.switch)
+                        .controlSize(.mini)
+                        .labelsHidden()
+                }
+                if !pth.hasAccessibility {
+                    Button(action: { pth.requestAccessibility() }) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "lock.open.fill").font(.system(size: 9))
+                            Text("Enable Accessibility for Right ⌥")
+                                .font(.system(size: 9.5, weight: .medium))
+                            Spacer()
+                        }
+                        .foregroundColor(.orange)
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    HStack(spacing: 6) {
+                        chipButton("Duck \(pth.duckPercent)%", active: pth.duckInsteadOfMute) { pth.duckInsteadOfMute = true }
+                        chipButton("Mute", active: !pth.duckInsteadOfMute) { pth.duckInsteadOfMute = false }
+                        chipButton(pth.isActive ? "Stop" : "Talk", active: pth.isActive) { pth.toggleManual() }
+                    }
+                    Text("Hold Right ⌥ to hear · Triple-tap to lock")
+                        .font(.system(size: 8.8))
+                        .foregroundColor(.secondary)
+                }
+            }
+            .padding(10)
+            .background(Color.primary.opacity(0.04))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(pth.isActive ? Color.green.opacity(0.45) : Color.clear, lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+
             // Presets row
             HStack(spacing: 6) {
                 presetPill("Focus") { buds.applyPreset("focus") }
@@ -188,6 +233,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var popover: NSPopover!
     private let buds = BudsController()
+    private lazy var pth = PushToHearController(buds: buds)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -204,7 +250,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover = NSPopover()
         popover.behavior = .transient
         popover.contentViewController = NSHostingController(
-            rootView: PopoverView(buds: buds, onQuit: { NSApp.terminate(nil) })
+            rootView: PopoverView(buds: buds, pth: pth, onQuit: { NSApp.terminate(nil) })
         )
     }
 
