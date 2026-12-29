@@ -48,12 +48,7 @@ chmod +x build.sh
 open "build/Buds Bar.app"
 ```
 
-Pair your Galaxy Buds in **System Settings → Bluetooth** and click the earbuds icon in the menu bar.
-
-## Privacy
-
-- **100% Local:** Communicates strictly over Bluetooth SPP/RFCOMM with your paired earbuds.
-- **Zero Network Calls:** No analytics, no telemetry, no accounts, and no cloud services.
+Pair your Galaxy Buds in **System Settings → Bluetooth** and click the earbuds icon in the menu bar. Completely offline — no backend or server component.
 
 ## License
 
